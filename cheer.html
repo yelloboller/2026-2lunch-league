@@ -60,6 +60,15 @@ textarea{height:84px;resize:none}
 .m.new{animation:pop .5s ease}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 .empty{color:var(--mute);text-align:center;padding:30px 0;font-size:14px;column-span:all}
+.m .x{all:unset;display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.m .x.sure{background:#E5384F}
+.admin{margin-top:36px;text-align:center;font-size:12px;color:var(--mute)}
+.admin button.link{all:unset;cursor:pointer;text-decoration:underline;opacity:.6}
+.admin .box{display:flex;gap:6px;max-width:300px;margin:10px auto 0}
+.admin .box input{padding:9px 10px;font-size:14px}
+.admin [hidden]{display:none!important}
+.admin .box button{all:unset;white-space:nowrap;flex-shrink:0;cursor:pointer;background:var(--hi);color:#15151d;font-weight:700;padding:0 14px;border-radius:10px;font-size:14px}
+.admin .on{color:var(--hi);font-weight:700}
 .demo{background:#3a2a00;color:#ffd77a;font-size:12px;padding:8px 12px;border-radius:10px;margin-bottom:12px}
 @media (max-width:360px){.wall{columns:1}h1{font-size:44px}}
 </style>
@@ -100,6 +109,16 @@ textarea{height:84px;resize:none}
 
   <div class="wallhead"><h2>응원 메시지</h2><span id="count"></span></div>
   <div class="wall" id="wall"></div>
+
+  <div class="admin" id="admin">
+    <button type="button" class="link" id="adminOpen">선생님</button>
+    <div class="box" id="adminBox" hidden>
+      <input id="pw" type="password" placeholder="비밀번호">
+      <button type="button" id="pwGo">확인</button>
+    </div>
+    <div id="adminOn" hidden><span class="on">선생님 모드</span> · 메시지의 [숨기기]를 두 번 누르면 내려가요 · <button type="button" class="link" id="adminOff">나가기</button></div>
+    <div id="adminNote"></div>
+  </div>
 </div>
 
 <script>
@@ -117,6 +136,8 @@ if (Q === 'b' || Q === 'g') document.querySelector('.tabs').hidden = true;
 let team = 'all';
 let seen = new Set();
 let demoItems = { b: [], g: [] };
+let admin = null; try { admin = sessionStorage.getItem('cheer-admin'); } catch (e) {}
+let lastItems = [];
 const $ = id => document.getElementById(id);
 
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -150,6 +171,7 @@ async function api(params) {
 }
 
 function render(items) {
+  lastItems = items;
   const wall = $('wall');
   $('count').textContent = items.length ? items.length + '개' : '';
   if (!items.length) { wall.innerHTML = '<div class="empty">첫 번째 응원을 남겨 주세요!</div>'; return; }
@@ -164,7 +186,14 @@ function render(items) {
     const to = document.createElement('div'); to.className = 'to'; to.textContent = TEAM_LABEL[it.team] || '모두에게';
     const p = document.createElement('p'); p.textContent = it.msg;
     const f = document.createElement('div'); f.className = 'from'; f.textContent = '— ' + it.from;
-    d.append(to, p, f); wall.append(d);
+    d.append(to, p, f);
+    if (admin) {
+      d.classList.add('adm');
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '숨기기';
+      x.onclick = () => hideMsg(it, x);
+      d.append(x);
+    }
+    wall.append(d);
   });
 }
 
@@ -198,6 +227,33 @@ $('f').onsubmit = async e => {
   } catch (err) { note('전송에 실패했어요. 잠시 후 다시 시도해 주세요', 'err'); }
   $('send').disabled = false;
 };
+
+// ── 선생님 모드 ──
+function adminUI() {
+  $('adminOpen').hidden = !!admin; $('adminOn').hidden = !admin;
+  if (admin) $('adminBox').hidden = true;
+}
+$('adminOpen').onclick = () => { $('adminBox').hidden = !$('adminBox').hidden; if (!$('adminBox').hidden) $('pw').focus(); };
+$('pwGo').onclick = async () => {
+  const pw = $('pw').value; if (!pw || !API) return;
+  $('adminNote').textContent = '확인 중…';
+  try {
+    const r = await api({ action: 'auth', pw });
+    if (r.ok) { admin = pw; try { sessionStorage.setItem('cheer-admin', pw); } catch (e) {} $('pw').value = ''; $('adminNote').textContent = ''; adminUI(); render(lastItems); }
+    else $('adminNote').textContent = '비밀번호가 맞지 않아요';
+  } catch (e) { $('adminNote').textContent = '연결에 실패했어요'; }
+};
+$('pw').onkeydown = e => { if (e.key === 'Enter') $('pwGo').click(); };
+$('adminOff').onclick = () => { admin = null; try { sessionStorage.removeItem('cheer-admin'); } catch (e) {} adminUI(); render(lastItems); };
+async function hideMsg(it, btn) {
+  if (!btn.classList.contains('sure')) { btn.classList.add('sure'); btn.textContent = '정말 숨길까요?'; setTimeout(() => { btn.classList.remove('sure'); btn.textContent = '숨기기'; }, 3000); return; }
+  btn.textContent = '숨기는 중…';
+  try {
+    const r = await api({ action: 'hide', pw: admin, t: it.t, from: it.from });
+    if (r.ok) load(); else { btn.textContent = r.error || '실패'; }
+  } catch (e) { btn.textContent = '실패'; }
+}
+adminUI();
 
 if (!API) $('demo').hidden = false;
 setG(g);
