@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<title>올스타전 응원판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15151d; --card:#1f1f2a; --line:#2e2e3c; --ink:#fff; --mute:#a3a3b5;
+  --hi:#F5C542; --front:#FF7A1A; --back:#2468C8; --pill:#2468C8;
+}
+body.girls{ --hi:#FFB8D6; --front:#FF5C9A; --back:#7B4DFF; --pill:#E0287A; }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+.kicker{font:600 11px/1 'Oswald',sans-serif;letter-spacing:.18em;color:var(--hi);opacity:.9}
+h1{margin:6px 0 0;font:700 52px/0.95 'Oswald',sans-serif;color:var(--hi);letter-spacing:-.01em}
+h1 small{display:block;font:400 22px/1.3 'Black Han Sans',sans-serif;color:#fff;letter-spacing:0;margin-top:6px}
+.tabs[hidden]{display:none}
+.tabs[hidden]+.when{margin-top:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0 10px;background:var(--card);padding:5px;border-radius:14px}
+.tabs button{all:unset;text-align:center;padding:11px 0;border-radius:10px;font:400 18px 'Black Han Sans',sans-serif;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--pill);color:#fff}
+.when{display:flex;align-items:center;gap:10px;margin:4px 0 18px;color:var(--mute);font-size:14px}
+.when b{background:var(--hi);color:#15151d;font:700 18px 'Oswald',sans-serif;padding:3px 10px;border-radius:7px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}
+input,textarea{width:100%;background:#12121a;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:16px 'Noto Sans KR',sans-serif;outline:none}
+input:focus,textarea:focus{border-color:var(--hi)}
+textarea{height:84px;resize:none}
+.field{margin-bottom:14px}
+.teams{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:6px}
+.teams button{all:unset;text-align:center;border:2px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;line-height:1.15}
+.teams button b{display:block;font:400 17px 'Black Han Sans',sans-serif}
+.teams button span{display:block;font:600 11px 'Oswald',sans-serif;letter-spacing:.04em;color:var(--mute)}
+.teams button.on[data-t=front]{background:var(--front);border-color:var(--front)}
+.teams button.on[data-t=back]{background:var(--back);border-color:var(--back)}
+.teams button.on[data-t=all]{background:#fff;border-color:#fff;color:#15151d}
+.teams button.on span{color:inherit;opacity:.85}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:12px;color:var(--mute)}
+.send{all:unset;display:block;width:100%;text-align:center;margin-top:6px;background:var(--hi);color:#15151d;font:400 20px 'Black Han Sans',sans-serif;padding:14px 0;border-radius:14px;cursor:pointer}
+.send:disabled{opacity:.45;cursor:default}
+.note{min-height:20px;margin:10px 2px 0;font-size:14px;text-align:center}
+.note.err{color:#ff8a8a}.note.ok{color:var(--hi)}
+.wallhead{display:flex;justify-content:space-between;align-items:baseline;margin:28px 2px 12px}
+.wallhead h2{margin:0;font:400 24px 'Black Han Sans',sans-serif}
+.wallhead span{color:var(--mute);font-size:13px}
+.wall{columns:2;column-gap:10px}
+.m{break-inside:avoid;margin:0 0 10px;padding:12px 12px 10px;border-radius:14px;background:#fff;color:#15151d;position:relative}
+.m.front{background:var(--front);color:#fff}
+.m.back{background:var(--back);color:#fff}
+.m .to{font:600 10px 'Oswald',sans-serif;letter-spacing:.08em;opacity:.8}
+.m p{margin:4px 0 8px;font-size:15px;font-weight:700;line-height:1.4;word-break:break-all;white-space:pre-wrap}
+.m .from{font-size:12px;opacity:.85}
+.m.new{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.empty{color:var(--mute);text-align:center;padding:30px 0;font-size:14px;column-span:all}
+.demo{background:#3a2a00;color:#ffd77a;font-size:12px;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+@media (max-width:360px){.wall{columns:1}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="demo" class="demo" hidden>미리보기 모드: 저장 서버가 아직 연결되지 않아 메시지가 저장되지 않아요.</div>
+  <div class="kicker">GALMAE 3RD GRADE · LUNCH LEAGUE</div>
+  <h1>ALL-STAR<small><span id="div"></span>올스타전 응원판 📣</small></h1>
+
+  <div class="tabs" role="tablist">
+    <button type="button" data-g="b">남자부</button>
+    <button type="button" data-g="g">여자부</button>
+  </div>
+  <div class="when"><b id="date"></b><span>점심시간 · 체육관</span></div>
+
+  <form id="f" autocomplete="off">
+    <div class="field">
+      <label>누구를 응원할까요?</label>
+      <div class="teams">
+        <button type="button" data-t="front"><b>앞반</b><span>SIX PACKS</span></button>
+        <button type="button" data-t="back"><b>뒷반</b><span>FIVE FINGERS</span></button>
+        <button type="button" data-t="all" class="on"><b>모두</b><span>ALL</span></button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="msg">응원 메시지</label>
+      <textarea id="msg" maxlength="100" placeholder="예) 오늘 MVP는 너야!! 🔥"></textarea>
+      <div class="row"><span>바르고 고운 말로 응원해요</span><span id="cnt">0/100</span></div>
+    </div>
+    <div class="field">
+      <label for="from">보내는 사람</label>
+      <input id="from" maxlength="20" placeholder="예) 3반 홍길동">
+    </div>
+    <button class="send" id="send" type="submit">응원 보내기</button>
+    <div class="note" id="note"></div>
+  </form>
+
+  <div class="wallhead"><h2>응원 메시지</h2><span id="count"></span></div>
+  <div class="wall" id="wall"></div>
+</div>
+
+<script>
+// ▼ Apps Script 배포 후 받은 웹앱 주소(…/exec)를 여기에 넣습니다.
+const API = 'https://script.google.com/macros/s/AKfycbx13LgLLd7gog-Z93V6aw3dwJWC5iWc8g1W8e1ecLTDtyLF5XryvNBQcsErwXC6MrkE/exec';
+
+const DATES = { b: '12/18(금)', g: '12/17(목)' };
+const TEAM_LABEL = { '앞반': '앞반 SIX PACKS에게', '뒷반': '뒷반 FIVE FINGERS에게', '모두': '모두에게' };
+const COOLDOWN = 20000;
+
+const Q = new URLSearchParams(location.search).get('g');
+let g = Q === 'g' ? 'g' : 'b';
+// 포스터 QR(?g=b / ?g=g)로 들어오면 해당 부만 보이고, 주소만으로 들어오면 탭으로 고를 수 있어요.
+if (Q === 'b' || Q === 'g') document.querySelector('.tabs').hidden = true;
+let team = 'all';
+let seen = new Set();
+let demoItems = { b: [], g: [] };
+const $ = id => document.getElementById(id);
+
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+function setG(next) {
+  g = next;
+  document.body.classList.toggle('girls', g === 'g');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  $('date').textContent = DATES[g];
+  $('div').textContent = g === 'g' ? '여자부 ' : '남자부 ';
+  try { const u = new URL(location.href); u.searchParams.set('g', g); history.replaceState(null, '', u); } catch (e) { /* 미리보기 창 등에서는 주소 변경 생략 */ }
+  seen = new Set(); $('wall').innerHTML = ''; load();
+}
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setG(b.dataset.g));
+document.querySelectorAll('.teams button').forEach(b => b.onclick = () => {
+  team = b.dataset.t;
+  document.querySelectorAll('.teams button').forEach(x => x.classList.toggle('on', x === b));
+});
+$('msg').oninput = () => { $('cnt').textContent = $('msg').value.length + '/100'; };
+$('from').value = store('cheer-from') || '';
+
+function note(t, cls) { const n = $('note'); n.textContent = t; n.className = 'note ' + (cls || ''); }
+
+async function api(params) {
+  const u = new URL(API);
+  Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+  u.searchParams.set('_', Date.now());
+  const r = await fetch(u.toString());
+  return r.json();
+}
+
+function render(items) {
+  const wall = $('wall');
+  $('count').textContent = items.length ? items.length + '개' : '';
+  if (!items.length) { wall.innerHTML = '<div class="empty">첫 번째 응원을 남겨 주세요!</div>'; return; }
+  const first = seen.size === 0;
+  wall.innerHTML = '';
+  items.forEach(it => {
+    const key = it.t + '|' + it.from + '|' + it.msg;
+    const d = document.createElement('div');
+    d.className = 'm ' + (it.team === '앞반' ? 'front' : it.team === '뒷반' ? 'back' : '');
+    if (!first && !seen.has(key)) d.classList.add('new');
+    seen.add(key);
+    const to = document.createElement('div'); to.className = 'to'; to.textContent = TEAM_LABEL[it.team] || '모두에게';
+    const p = document.createElement('p'); p.textContent = it.msg;
+    const f = document.createElement('div'); f.className = 'from'; f.textContent = '— ' + it.from;
+    d.append(to, p, f); wall.append(d);
+  });
+}
+
+async function load() {
+  if (!API) { render(demoItems[g]); return; }
+  try { const r = await api({ g }); if (r.ok) render(r.items); } catch (e) { /* 다음 새로고침에 다시 시도 */ }
+}
+
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('msg').value.trim(), from = $('from').value.trim();
+  if (!msg || !from) { note('메시지와 보내는 사람을 모두 적어 주세요', 'err'); return; }
+  const last = +(store('cheer-last') || 0);
+  const wait = Math.ceil((last + COOLDOWN - Date.now()) / 1000);
+  if (wait > 0) { note(wait + '초 뒤에 다시 보낼 수 있어요', 'err'); return; }
+  const t = { front: 'front', back: 'back', all: 'all' }[team];
+  $('send').disabled = true; note('보내는 중…');
+  try {
+    let r;
+    if (!API) {
+      demoItems[g].unshift({ t: Date.now(), team: { front: '앞반', back: '뒷반', all: '모두' }[t], from, msg });
+      r = { ok: true };
+    } else {
+      r = await api({ action: 'add', g, team: t, from, msg });
+    }
+    if (r.ok) {
+      store('cheer-from', from); store('cheer-last', String(Date.now()));
+      $('msg').value = ''; $('cnt').textContent = '0/100';
+      note('응원이 전달됐어요! 🙌', 'ok'); load();
+    } else note(r.error || '다시 시도해 주세요', 'err');
+  } catch (err) { note('전송에 실패했어요. 잠시 후 다시 시도해 주세요', 'err'); }
+  $('send').disabled = false;
+};
+
+if (!API) $('demo').hidden = false;
+setG(g);
+setInterval(() => { if (!document.hidden) load(); }, 15000);
+</script>
+</body>
+</html>
