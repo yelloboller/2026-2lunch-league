@@ -88,7 +88,7 @@ textarea{height:84px;resize:none}
     <div class="field">
       <label for="msg">응원 메시지</label>
       <textarea id="msg" maxlength="100" placeholder="예) 오늘 MVP는 너야!! 🔥"></textarea>
-      <div class="row"><span>바르고 고운 말로 응원해요</span><span id="cnt">0/100</span></div>
+      <div class="row"><span>욕설·비하·성적인 표현은 자동 차단돼요</span><span id="cnt">0/100</span></div>
     </div>
     <div class="field">
       <label for="from">보내는 사람</label>
@@ -193,7 +193,7 @@ $('f').onsubmit = async e => {
     if (r.ok) {
       store('cheer-from', from); store('cheer-last', String(Date.now()));
       $('msg').value = ''; $('cnt').textContent = '0/100';
-      note('응원이 전달됐어요! 🙌', 'ok'); load();
+      note(r.pending ? '선생님 확인 후 응원판에 올라가요 🙌' : '응원이 전달됐어요! 🙌', 'ok'); load();
     } else note(r.error || '다시 시도해 주세요', 'err');
   } catch (err) { note('전송에 실패했어요. 잠시 후 다시 시도해 주세요', 'err'); }
   $('send').disabled = false;
