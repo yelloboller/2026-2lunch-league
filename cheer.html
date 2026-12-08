@@ -80,8 +80,8 @@ textarea{height:84px;resize:none}
   <h1>ALL-STAR<small><span id="div"></span>올스타전 응원판 📣</small></h1>
 
   <div class="tabs" role="tablist">
-    <button type="button" data-g="b">남자부</button>
-    <button type="button" data-g="g">여자부</button>
+    <button type="button" data-g="b">남학생</button>
+    <button type="button" data-g="g">여학생</button>
   </div>
   <div class="when"><b id="date"></b><span>점심시간 · 체육관</span></div>
 
@@ -147,7 +147,7 @@ function setG(next) {
   document.body.classList.toggle('girls', g === 'g');
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
   $('date').textContent = DATES[g];
-  $('div').textContent = g === 'g' ? '여자부 ' : '남자부 ';
+  $('div').textContent = g === 'g' ? '여학생 ' : '남학생 ';
   try { const u = new URL(location.href); u.searchParams.set('g', g); history.replaceState(null, '', u); } catch (e) { /* 미리보기 창 등에서는 주소 변경 생략 */ }
   seen = new Set(); $('wall').innerHTML = ''; load();
 }
