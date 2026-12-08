@@ -100,8 +100,9 @@ textarea{height:84px;resize:none}
       <div class="row"><span>욕설·비하·성적인 표현은 자동 차단돼요</span><span id="cnt">0/100</span></div>
     </div>
     <div class="field">
-      <label for="from">보내는 사람</label>
+      <label for="from">보내는 사람 (반과 이름)</label>
       <input id="from" maxlength="20" placeholder="예) 3반 홍길동">
+      <div class="row"><span>🏆 베스트 응원에 뽑히면 상품! 반과 이름을 정확히 적어 주세요</span></div>
     </div>
     <button class="send" id="send" type="submit">응원 보내기</button>
     <div class="note" id="note"></div>
@@ -206,6 +207,7 @@ $('f').onsubmit = async e => {
   e.preventDefault();
   const msg = $('msg').value.trim(), from = $('from').value.trim();
   if (!msg || !from) { note('메시지와 보내는 사람을 모두 적어 주세요', 'err'); return; }
+  if (!/\d+\s*반/.test(from) || from.replace(/\d+\s*반/, '').trim().length < 2) { note('반과 이름을 함께 적어 주세요 (예: 3반 홍길동)', 'err'); $('from').focus(); return; }
   const last = +(store('cheer-last') || 0);
   const wait = Math.ceil((last + COOLDOWN - Date.now()) / 1000);
   if (wait > 0) { note(wait + '초 뒤에 다시 보낼 수 있어요', 'err'); return; }
