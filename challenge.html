@@ -175,7 +175,7 @@ input:focus{border-color:var(--lime)}
     </div>
   </section>
 
-  <div class="foot">갈매중학교 3학년 런치리그 농구 올스타전</div>
+  <div class="foot">갈매중학교 3학년 런치리그 농구 올스타전 · v5</div>
 </div>
 
 <script>
@@ -263,6 +263,8 @@ async function submitForm() {
   if (n1 === n2) return note('서로 다른 두 분을 적어 주세요');
   if (n1 === me || n2 === me) return note('본인이 아닌 다른 선생님을 적어 주세요');
   busy(true); note('');
+  // 안내 문구가 화면에 먼저 그려진 뒤 전송 (학교 PC 보안 프로그램 등으로 화면 갱신이 늦어지는 경우 대비)
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 50))));
   try {
     let r = { ok: true };
     if (API) {
