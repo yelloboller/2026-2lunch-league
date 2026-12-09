@@ -56,6 +56,9 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 
 input{width:100%;background:#12101A;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:16px 'Noto Sans KR',sans-serif;outline:none}
 input:focus{border-color:var(--lime)}
 .field{margin-bottom:14px}
+.sfx{position:relative}
+.sfx input{padding-right:64px}
+.sfx span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;color:var(--lime);pointer-events:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{min-height:20px;margin:10px 2px 0;font-size:14px;text-align:center;color:#ff8a8a}
 /* messages */
@@ -127,12 +130,12 @@ input:focus{border-color:var(--lime)}
       <h3 id="formTitle">챌린지를 이어갈 두 분을 지목해 주세요</h3>
       <p class="hint" id="formHint">선생님이 지목한 두 분께 편지가 전달돼요. 아래에 적으시면 보낼 메시지가 자동으로 만들어집니다.</p>
       <div class="field">
-        <label for="me">선생님 이름</label>
-        <input id="me" maxlength="15" placeholder="예) 홍길동">
+        <label for="me">내 이름</label>
+        <div class="sfx"><input id="me" maxlength="15" placeholder="이름만 적어 주세요"><span>선생님</span></div>
       </div>
       <div class="field">
         <label>함께하고 싶은 선생님 2명</label>
-        <div class="two"><input id="n1" maxlength="15" placeholder="첫 번째 선생님"><input id="n2" maxlength="15" placeholder="두 번째 선생님"></div>
+        <div class="two"><div class="sfx"><input id="n1" maxlength="15" placeholder="이름"><span>선생님</span></div><div class="sfx"><input id="n2" maxlength="15" placeholder="이름"><span>선생님</span></div></div>
       </div>
       <button class="btn lime" id="send" type="button">응답 보내기</button>
       <div class="note" id="note"></div>
