@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<title>선생님 24초 챌린지 편지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14121C;--card:#1F1D2A;--line:#2E2A3A;--ink:#F5F1E8;--mute:#A9A3B8;--lime:#D7FF5A;--pink:#FF6EC7;--vio:#7B4DFF;--dark:#14121C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 60px}
+[hidden]{display:none!important}
+.kicker{font:600 12px/1 'Oswald',sans-serif;letter-spacing:.2em;color:var(--mute)}
+h1{margin:8px 0 0;font:700 46px/0.95 'Oswald',sans-serif}
+h1 .a{color:var(--lime)} h1 .b{color:var(--pink)}
+.sub{font:400 22px/1.3 'Black Han Sans',sans-serif;margin-top:6px}
+/* envelope */
+.env-wrap{margin:34px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.from{font-size:17px;line-height:1.6}
+.from b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:22px;color:var(--lime)}
+.env{position:relative;width:260px;height:170px;cursor:pointer;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));transition:transform .25s}
+.env:hover{transform:translateY(-4px) rotate(-1deg)}
+.env .body{position:absolute;inset:0;background:var(--pink);border-radius:12px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:100px;background:#E0287A;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transform-origin:top;transition:transform .5s}
+.env .seal{position:absolute;left:50%;top:78px;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--lime);color:var(--dark);display:flex;align-items:center;justify-content:center;font:700 13px 'Oswald',sans-serif;letter-spacing:.05em;border:4px solid var(--dark)}
+.env.open .flap{transform:rotateX(180deg)}
+.btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:15px 0;border-radius:14px;font:400 20px 'Black Han Sans',sans-serif;cursor:pointer}
+.btn.lime{background:var(--lime);color:var(--dark)}
+.btn.ghost{border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:15px;border-radius:10px}
+/* letter */
+.letter{margin-top:22px;background:#FFFBF2;color:var(--dark);border-radius:18px;padding:22px 20px;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:rise .5s ease}
+@keyframes rise{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.letter h2{margin:0;font:400 26px/1.2 'Black Han Sans',sans-serif}
+.letter .tag{display:inline-block;margin-bottom:8px;font:700 12px 'Oswald',sans-serif;letter-spacing:.15em;color:#fff;background:var(--vio);padding:4px 10px;border-radius:999px}
+.letter p{margin:10px 0 0;font-size:15px;line-height:1.7}
+.facts{margin:14px 0 0;display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:15px}
+.facts dt{font-weight:900;color:#7B4DFF}
+.facts dd{margin:0;font-weight:700}
+.rules{margin:14px 0 0;padding:12px 14px;background:#F1EBDD;border-radius:12px;font-size:14.5px;line-height:1.65}
+.rules b{color:#E0287A}
+.rules ol{margin:6px 0 0;padding-left:20px}
+.q{margin-top:22px;font:400 21px 'Black Han Sans',sans-serif;text-align:center}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+/* form */
+.panel{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;animation:rise .4s ease}
+.panel h3{margin:0 0 4px;font:400 21px 'Black Han Sans',sans-serif}
+.panel .hint{margin:0 0 14px;color:var(--mute);font-size:14px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}
+input{width:100%;background:#12101A;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:16px 'Noto Sans KR',sans-serif;outline:none}
+input:focus{border-color:var(--lime)}
+.field{margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{min-height:20px;margin:10px 2px 0;font-size:14px;text-align:center;color:#ff8a8a}
+/* messages */
+.msg{margin-top:12px;background:#12101A;border:1px solid var(--line);border-radius:14px;padding:14px}
+.msg .to{font:400 17px 'Black Han Sans',sans-serif;color:var(--lime);margin-bottom:8px}
+.msg pre{margin:0;white-space:pre-wrap;word-break:break-all;font:14px/1.6 'Noto Sans KR',sans-serif;color:var(--ink)}
+.msg .row{display:flex;justify-content:flex-end;margin-top:10px}
+.done-big{font:400 28px/1.3 'Black Han Sans',sans-serif;text-align:center;margin-top:30px}
+.done-big span{color:var(--lime)}
+.foot{margin-top:28px;text-align:center;color:var(--mute);font-size:12px}
+.back{all:unset;cursor:pointer;display:inline-block;margin:0 0 14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font:700 14px 'Noto Sans KR',sans-serif;color:var(--ink)}
+.back:hover{border-color:var(--lime);color:var(--lime)}
+.btn.pink{background:#FF5C9A;color:#fff;font-size:17px}.btn.blue{background:#1F6FFF;color:#fff;font-size:17px}
+.btn small{display:block;font:500 12px 'Noto Sans KR',sans-serif;opacity:.85;margin-top:2px}
+.cheer{margin-top:14px}
+.guide{margin:8px 0 4px;padding:12px 14px;background:rgba(215,255,90,.12);border-left:4px solid var(--lime);border-radius:10px;font-size:16.5px;line-height:1.65;font-weight:500;color:#fff}
+.guide b{color:var(--lime);font-weight:900}
+.demo{background:#3a2a00;color:#ffd77a;font-size:12px;padding:8px 12px;border-radius:10px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="demo" class="demo" hidden>미리보기 모드: 저장 서버가 아직 연결되지 않아 응답이 저장되지 않아요.</div>
+  <button class="back" id="back" type="button" hidden>← 뒤로</button>
+  <div class="kicker">GALMAE 3RD GRADE · LUNCH LEAGUE</div>
+  <h1><span class="a">ALL</span>-<span class="b">STAR</span></h1>
+  <div class="sub">선생님 24초 챌린지 💌</div>
+
+  <!-- 1. 봉투 -->
+  <section id="s-env" class="env-wrap">
+    <div class="from" id="fromText"></div>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="편지 열기">
+      <div class="body"></div><div class="flap"></div><div class="seal">24s</div>
+    </div>
+    <button class="btn lime" id="openBtn" type="button">편지 열어보기</button>
+  </section>
+
+  <!-- 2. 편지 -->
+  <section id="s-letter" hidden>
+    <div class="letter">
+      <span class="tag">TEACHER MISSION</span>
+      <h2 id="greet">선생님, 농구 챌린지에 초대합니다!</h2>
+      <p>한 학기 동안 점심시간을 뜨겁게 달군 3학년 런치리그가 올스타전으로 마무리됩니다. 그 하프타임쇼에 선생님을 초대하고 싶어요. 학생들과 함께 웃고 즐기는 특별한 시간, 선생님이 함께해 주시면 올스타전이 더 빛날 거예요.</p>
+      <dl class="facts">
+        <dt>언제</dt><dd>12월 18일(금) 점심시간 · 남학생 올스타전 하프타임 (13:11~)</dd>
+        <dt>어디서</dt><dd>체육관</dd>
+        <dt>응답</dt><dd>12월 17일(목)까지</dd>
+      </dl>
+      <div class="rules">
+        <b>24초 챌린지 규칙</b>
+        <ol>
+          <li>시작 신호와 함께 24초가 흐르기 시작해요.</li>
+          <li><b>정해진 위치에서 24초 안에 4개</b>를 넣으면 성공!</li>
+          <li>리바운드는 학생 진행 도우미가 도와드려요.</li>
+          <li>편한 운동화 차림이면 좋아요.</li>
+        </ol>
+      </div>
+      <div class="q">챌린지에 참가하시겠어요?</div>
+      <div class="choice">
+        <button class="btn lime" type="button" data-join="y">참가할게요! 🏀</button>
+        <button class="btn ghost" type="button" data-join="n" style="color:var(--dark);border-color:#D8CFBD">이번엔 어려워요</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 이름 + 지목 -->
+  <section id="s-form" hidden>
+    <form class="panel" id="f" autocomplete="off">
+      <h3 id="formTitle">챌린지를 이어갈 두 분을 지목해 주세요</h3>
+      <p class="hint" id="formHint">선생님이 지목한 두 분께 편지가 전달돼요. 아래에 적으시면 보낼 메시지가 자동으로 만들어집니다.</p>
+      <div class="field">
+        <label for="me">선생님 이름</label>
+        <input id="me" maxlength="15" placeholder="예) 홍길동">
+      </div>
+      <div class="field">
+        <label>함께하고 싶은 선생님 2명</label>
+        <div class="two"><input id="n1" maxlength="15" placeholder="첫 번째 선생님"><input id="n2" maxlength="15" placeholder="두 번째 선생님"></div>
+      </div>
+      <button class="btn lime" id="send" type="button">응답 보내기</button>
+      <div class="note" id="note"></div>
+    </form>
+  </section>
+
+  <!-- 4. 완료 + 메시지 -->
+  <section id="s-done" hidden>
+    <div class="done-big" id="doneTitle"></div>
+    <div class="panel">
+      <h3>두 분께 편지를 보내 주세요 ✉️</h3>
+      <p class="guide">아래 메시지를 <b>복사</b>해서 <b>학교 메신저</b>로 각각 보내 주세요.<br>링크를 열면 선생님 이름으로 편지가 도착해요.</p>
+      <div id="msgs"></div>
+    </div>
+    <div class="panel cheer">
+      <h3>학생들에게 응원 한마디 📣</h3>
+      <p class="hint">올스타전에 나서는 학생들에게 응원 메시지를 남겨 주세요. 응원판에 바로 올라가요.</p>
+      <div class="two">
+        <a class="btn pink" href="https://yelloboller.github.io/2026-2lunch-league/cheer.html?g=g" target="_blank" rel="noopener">여학생 응원판<small>12/17(목)</small></a>
+        <a class="btn blue" href="https://yelloboller.github.io/2026-2lunch-league/cheer.html?g=b" target="_blank" rel="noopener">남학생 응원판<small>12/18(금)</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-closed" hidden>
+    <div class="done-big">응답이 <span>마감</span>되었어요</div>
+    <p style="text-align:center;color:var(--mute)">12월 17일(목)·18일(금) 점심시간, 체육관에서 함께 응원해 주세요!</p>
+    <div class="two" style="margin-top:18px">
+      <a class="btn pink" href="https://yelloboller.github.io/2026-2lunch-league/cheer.html?g=g" target="_blank" rel="noopener">여학생 응원판</a>
+      <a class="btn blue" href="https://yelloboller.github.io/2026-2lunch-league/cheer.html?g=b" target="_blank" rel="noopener">남학생 응원판</a>
+    </div>
+  </section>
+
+  <div class="foot">갈매중학교 3학년 런치리그 농구 올스타전</div>
+</div>
+
+<script>
+// ▼ Apps Script 배포 후 받은 웹앱 주소(…/exec)를 여기에 넣습니다.
+const API = 'https://script.google.com/macros/s/AKfycbxYAlKiy_QzkugB213bUIByNgk8JyFMfhiEXvu9Ld2v_5uBqltsRGBlPwdHsD1jxvuEyA/exec';
+const PAGE = 'https://yelloboller.github.io/2026-2lunch-league/challenge.html';
+const DEADLINE = new Date('2026-12-17T23:59:59+09:00');
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const clean = s => String(s || '').replace(/\s+/g, ' ').replace(/선생님$/, '').trim();
+const FROM = clean(qs.get('from')), TO = clean(qs.get('to'));
+let join = 'y';
+
+let cur = 's-env';
+const BACK = { 's-letter': 's-env', 's-form': 's-letter', 's-done': 's-form' };
+function show(id, fromPop) {
+  ['s-env','s-letter','s-form','s-done','s-closed'].forEach(s => $(s).hidden = s !== id);
+  cur = id; $('back').hidden = !BACK[id];
+  if (id === 's-env') $('env').classList.remove('open');
+  if (!fromPop) try { history.pushState({ s: id }, ''); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('back').onclick = () => { if (history.state && history.state.s === cur) history.back(); else if (BACK[cur]) show(BACK[cur], true); };
+// 휴대폰·브라우저의 뒤로가기도 이전 화면으로
+try { history.replaceState({ s: 's-env' }, ''); } catch (e) {}
+window.addEventListener('popstate', e => { const s = e.state && e.state.s; if (s) show(s, true); });
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// 봉투 문구
+$('fromText').innerHTML = (TO ? '<b>' + esc(TO) + '</b> 선생님,<br>' : '선생님,<br>') +
+  (FROM ? '<b>' + esc(FROM) + '</b> 선생님이 보낸' : '올스타전 운영팀이 보낸') + ' 편지 한 통이 도착했어요.';
+if (TO) $('greet').textContent = TO + ' 선생님, 농구 챌린지에 초대합니다!';
+if (TO) $('me').value = TO;
+
+function openLetter() {
+  if (new Date() > DEADLINE) { show('s-closed'); return; }
+  $('env').classList.add('open');
+  setTimeout(() => show('s-letter'), 450);
+}
+$('openBtn').onclick = openLetter;
+$('env').onclick = openLetter;
+$('env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') openLetter(); };
+
+document.querySelectorAll('[data-join]').forEach(b => b.onclick = () => {
+  join = b.dataset.join;
+  if (join === 'y') {
+    $('formTitle').textContent = '함께 도전할 선생님 두 분을 지목해 주세요';
+    $('formHint').textContent = '선생님이 지목한 두 분께 편지가 전달돼요. 적으시면 보낼 메시지가 자동으로 만들어집니다.';
+  } else {
+    $('formTitle').textContent = '대신 챌린지를 이어갈 두 분을 지목해 주세요';
+    $('formHint').textContent = '이번 무대는 다음 기회에 함께해요. 챌린지를 이어갈 두 분을 지목해 주시면 편지가 전달됩니다.';
+  }
+  show('s-form'); setTimeout(() => (TO ? $('n1') : $('me')).focus(), 300);
+});
+
+function letterFor(to, from) {
+  const url = PAGE + '?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to);
+  return '[올스타전 농구 챌린지]\n' + to + ' 선생님, ' + from + ' 선생님이 보낸 편지가 도착했어요!\n' +
+    '12/18(금) 점심 3학년 올스타전 하프타임 "선생님 24초 챌린지"를 선생님과 함께 하고 싶어하세요.\n' +
+    '편지 열어보기 >> ' + url;
+}
+
+async function copy(text, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+  }
+  btn.textContent = ok ? '복사됐어요 ✓' : '길게 눌러 직접 복사해 주세요';
+  setTimeout(() => btn.textContent = '메시지 복사', 2500);
+}
+
+async function submitForm() {
+  const me = clean($('me').value), n1 = clean($('n1').value), n2 = clean($('n2').value);
+  const note = t => $('note').textContent = t;
+  if (!me) return note('선생님 이름을 적어 주세요');
+  if (!n1 || !n2) return note('함께할 선생님 두 분을 모두 적어 주세요');
+  if (n1 === n2) return note('서로 다른 두 분을 적어 주세요');
+  if (n1 === me || n2 === me) return note('본인이 아닌 다른 선생님을 적어 주세요');
+  $('send').disabled = true; note('');
+  try {
+    let r = { ok: true };
+    if (API) {
+      const u = new URL(API);
+      Object.entries({ action: 'submit', name: me, join, n1, n2, from: FROM, _: Date.now() }).forEach(([k, v]) => u.searchParams.set(k, v));
+      r = await (await fetch(u.toString())).json();
+    }
+    if (!r.ok) { note(r.error || '다시 시도해 주세요'); $('send').disabled = false; return; }
+  } catch (err) { note('전송에 실패했어요. 잠시 후 다시 시도해 주세요'); $('send').disabled = false; return; }
+  $('doneTitle').innerHTML = join === 'y'
+    ? esc(me) + ' 선생님,<br><span>12/18 체육관</span>에서 만나요! 🏀'
+    : esc(me) + ' 선생님,<br>응답 <span>감사합니다!</span>';
+  const box = $('msgs'); box.innerHTML = '';
+  [n1, n2].forEach(n => {
+    const text = letterFor(n, me);
+    const d = document.createElement('div'); d.className = 'msg';
+    d.innerHTML = '<div class="to">' + esc(n) + ' 선생님께</div><pre></pre><div class="row"><button class="btn lime small" type="button">메시지 복사</button></div>';
+    d.querySelector('pre').textContent = text;
+    d.querySelector('button').onclick = ev => copy(text, ev.currentTarget);
+    box.append(d);
+  });
+  $('send').disabled = false;
+  show('s-done');
+}
+// 미리보기 창 등 폼 전송이 막힌 곳에서도 동작하도록 버튼 클릭으로 처리
+$('send').onclick = submitForm;
+$('f').onsubmit = e => { e.preventDefault(); submitForm(); };
+['me','n1','n2'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submitForm(); } }));
+
+if (!API) $('demo').hidden = false;
+if (new Date() > DEADLINE) { $('openBtn').textContent = '응답 마감'; }
+</script>
+</body>
+</html>
