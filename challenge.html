@@ -33,6 +33,7 @@ h1 .a{color:var(--lime)} h1 .b{color:var(--pink)}
 .btn.lime{background:var(--lime);color:var(--dark)}
 .btn.ghost{border:2px solid var(--line);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
+#send:disabled{opacity:1;cursor:wait}
 .btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:15px;border-radius:10px}
 /* letter */
 .letter{margin-top:22px;background:#FFFBF2;color:var(--dark);border-radius:18px;padding:22px 20px;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:rise .5s ease}
@@ -56,6 +57,10 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 
 input{width:100%;background:#12101A;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:16px 'Noto Sans KR',sans-serif;outline:none}
 input:focus{border-color:var(--lime)}
 .field{margin-bottom:14px}
+.wait{margin-top:12px;padding:12px;border-radius:12px;background:rgba(215,255,90,.12);border:1px solid rgba(215,255,90,.4);text-align:center;font-size:15.5px;line-height:1.6;color:#fff}
+.wait b{color:var(--lime)}
+.spin{display:inline-block;width:18px;height:18px;margin:-3px 10px 0 0;vertical-align:middle;border:3px solid rgba(20,18,28,.25);border-top-color:var(--dark);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .sfx{position:relative}
 .sfx input{padding-right:64px}
 .sfx span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;color:var(--lime);pointer-events:none}
@@ -138,6 +143,7 @@ input:focus{border-color:var(--lime)}
         <div class="two"><div class="sfx"><input id="n1" maxlength="15" placeholder="이름"><span>선생님</span></div><div class="sfx"><input id="n2" maxlength="15" placeholder="이름"><span>선생님</span></div></div>
       </div>
       <button class="btn lime" id="send" type="button">응답 보내기</button>
+      <div class="wait" id="wait" hidden>⏳ 시트에 저장하는 데 2~3초 걸려요.<br><b>창을 닫지 말고 잠시만 기다려 주세요!</b></div>
       <div class="note" id="note"></div>
     </form>
   </section>
@@ -243,14 +249,20 @@ async function copy(text, btn) {
   setTimeout(() => btn.textContent = '메시지 복사', 2500);
 }
 
+function busy(on) {
+  $('send').disabled = on;
+  $('send').innerHTML = on ? '<span class="spin"></span>보내는 중이에요…' : '응답 보내기';
+  $('wait').hidden = !on;
+}
 async function submitForm() {
+  if ($('send').disabled) return;
   const me = clean($('me').value), n1 = clean($('n1').value), n2 = clean($('n2').value);
   const note = t => $('note').textContent = t;
   if (!me) return note('선생님 이름을 적어 주세요');
   if (!n1 || !n2) return note('함께할 선생님 두 분을 모두 적어 주세요');
   if (n1 === n2) return note('서로 다른 두 분을 적어 주세요');
   if (n1 === me || n2 === me) return note('본인이 아닌 다른 선생님을 적어 주세요');
-  $('send').disabled = true; note('');
+  busy(true); note('');
   try {
     let r = { ok: true };
     if (API) {
@@ -258,8 +270,8 @@ async function submitForm() {
       Object.entries({ action: 'submit', name: me, join, n1, n2, from: FROM, _: Date.now() }).forEach(([k, v]) => u.searchParams.set(k, v));
       r = await (await fetch(u.toString())).json();
     }
-    if (!r.ok) { note(r.error || '다시 시도해 주세요'); $('send').disabled = false; return; }
-  } catch (err) { note('전송에 실패했어요. 잠시 후 다시 시도해 주세요'); $('send').disabled = false; return; }
+    if (!r.ok) { busy(false); note(r.error || '다시 시도해 주세요'); return; }
+  } catch (err) { busy(false); note('전송에 실패했어요. 잠시 후 다시 시도해 주세요'); return; }
   $('doneTitle').innerHTML = join === 'y'
     ? esc(me) + ' 선생님,<br><span>12/18 체육관</span>에서 만나요! 🏀'
     : esc(me) + ' 선생님,<br>응답 <span>감사합니다!</span>';
@@ -272,7 +284,7 @@ async function submitForm() {
     d.querySelector('button').onclick = ev => copy(text, ev.currentTarget);
     box.append(d);
   });
-  $('send').disabled = false;
+  busy(false);
   show('s-done');
 }
 // 미리보기 창 등 폼 전송이 막힌 곳에서도 동작하도록 버튼 클릭으로 처리
