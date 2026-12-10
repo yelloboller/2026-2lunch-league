@@ -458,8 +458,9 @@ select.sm{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1
     if (v === 'bracket') h += bracketView();
     else if (v === 'signals') h += signalsView();
     else if (v === 'staff') h += staffView();
-    else ROUNDS.forEach(function(r){
+    else ROUNDS.slice().reverse().forEach(function(r){   // 최근 경기가 위로 오도록 역순
       var list = S.games.map(function(g, i){ return [g, i]; }).filter(function(x){ return x[0].round === r; });
+      if (r !== '올스타전') list.reverse();   // 올스타전만 17일 → 18일 순서
       if (!list.length) return;
       h += '<h2 class="round-h">' + r + (list.length > 1 ? '<small>' + list.length + '경기</small>' : '') + '</h2>';
       h += list.map(function(x){ return card(x[0], x[1]); }).join('');
