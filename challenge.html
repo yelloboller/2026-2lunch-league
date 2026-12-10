@@ -41,6 +41,8 @@ h1 .a{color:var(--lime)} h1 .b{color:var(--pink)}
 .letter h2{margin:0;font:400 26px/1.2 'Black Han Sans',sans-serif}
 .letter .tag{display:inline-block;margin-bottom:8px;font:700 12px 'Oswald',sans-serif;letter-spacing:.15em;color:#fff;background:var(--vio);padding:4px 10px;border-radius:999px}
 .letter p{margin:10px 0 0;font-size:15px;line-height:1.7}
+.prize{margin:14px 0 0;padding:12px 10px;border-radius:12px;background:#14121C;color:#fff;word-break:keep-all;font:400 18px/1.35 'Black Han Sans',sans-serif;text-align:center}
+.prize b{color:var(--lime);font-weight:400}
 .facts{margin:14px 0 0;display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:15px}
 .facts dt{font-weight:900;color:#7B4DFF}
 .facts dd{margin:0;font-weight:700}
@@ -106,7 +108,8 @@ input:focus{border-color:var(--lime)}
     <div class="letter">
       <span class="tag">TEACHER MISSION</span>
       <h2 id="greet">선생님, 농구 챌린지에 초대합니다!</h2>
-      <p>한 학기 동안 점심시간을 뜨겁게 달군 3학년 런치리그가 올스타전으로 마무리됩니다. 그 하프타임쇼에 선생님을 초대하고 싶어요. 학생들과 함께 웃고 즐기는 특별한 시간, 선생님이 함께해 주시면 올스타전이 더 빛날 거예요.</p>
+      <p>점심시간을 뜨겁게 달궜던 3학년 런치리그가 올스타전으로 마무리됩니다. 그 하프타임쇼에 선생님을 초대하고 싶어요. 학생들과 함께 웃고 즐기는 특별한 시간, 선생님이 함께해 주시면 올스타전이 더 빛날 거예요.</p>
+      <div class="prize">🎁 성공하신 선생님께는 <b>상품</b>을 드려요!</div>
       <dl class="facts">
         <dt>언제</dt><dd>12월 18일(금) 점심시간 · 남학생 올스타전 하프타임 (13:11~)</dd>
         <dt>어디서</dt><dd>체육관</dd>
@@ -116,7 +119,7 @@ input:focus{border-color:var(--lime)}
         <b>24초 챌린지 규칙</b>
         <ol>
           <li>시작 신호와 함께 24초가 흐르기 시작해요.</li>
-          <li><b>정해진 위치에서 24초 안에 4개</b>를 넣으면 성공!</li>
+          <li><b>정해진 위치에서 24초 안에 4개</b>를 넣으면 성공! 성공하시면 <b>상품</b>을 드려요.</li>
           <li>리바운드는 학생 진행 도우미가 도와드려요.</li>
           <li>편한 운동화 차림이면 좋아요.</li>
         </ol>
@@ -175,7 +178,7 @@ input:focus{border-color:var(--lime)}
     </div>
   </section>
 
-  <div class="foot">갈매중학교 3학년 런치리그 농구 올스타전 · v5</div>
+  <div class="foot">갈매중학교 3학년 런치리그 농구 올스타전 · v9</div>
 </div>
 
 <script>
@@ -236,6 +239,7 @@ function letterFor(to, from) {
   const url = PAGE + '?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to);
   return '[올스타전 농구 챌린지]\n' + to + ' 선생님, ' + from + ' 선생님이 보낸 편지가 도착했어요!\n' +
     '12/18(금) 점심 3학년 올스타전 하프타임 "선생님 24초 챌린지"를 선생님과 함께 하고 싶어하세요.\n' +
+    '(성공하신 선생님께는 상품을 드려요!)\n' +
     '편지 열어보기 >> ' + url;
 }
 
